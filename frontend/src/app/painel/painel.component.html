@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">UFAPE Caronas</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card bg-secondary mb-3">
+        <div class="card-header h5">Oferecer nova Carona (H2)</div>
+        <div class="card-body">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="motorista" placeholder="Seu Nome" [(ngModel)]="novaCarona.motorista">
+            <label for="motorista">Seu Nome (Motorista)</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="origem" placeholder="Origem" [(ngModel)]="novaCarona.origem">
+            <label for="origem">Origem</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="destino" placeholder="Destino" [(ngModel)]="novaCarona.destino">
+            <label for="destino">Destino</label>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="horario" placeholder="18:30" [(ngModel)]="novaCarona.horario">
+                <label for="horario">Horário</label>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="form-floating">
+                <input type="number" class="form-control" id="vagas" [(ngModel)]="novaCarona.vagas">
+                <label for="vagas">Vagas</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-lg btn-success w-100" (click)="cadastrar()">Cadastrar Minha Carona</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <h3 class="text-primary mb-4">Caronas Disponíveis (H1)</h3>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col" *ngFor="let c of caronas">
+          <div class="card border-primary h-100">
+            <div class="card-body">
+              <h5 class="card-title text-success">{{c.origem}} <i class="text-white">➔</i> {{c.destino}}</h5>
+              <p class="card-text text-white">
+                <strong>Horário:</strong> {{c.horario}}<br>
+                <strong>Motorista:</strong> {{c.motorista}}<br>
+                <strong>Vagas:</strong> <span class="badge bg-primary rounded-pill">{{c.vagas}}</span>
+              </p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline-success w-100">Solicitar Vaga (H1 Extra)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
